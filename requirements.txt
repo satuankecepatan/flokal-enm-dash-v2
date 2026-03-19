@@ -1,0 +1,10 @@
+numpy
+pandas
+geopandas
+shapely
+fiona
+rasterio
+rio-cogeo
+folium
+branca
+mapclassify
