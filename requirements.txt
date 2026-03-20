@@ -8,3 +8,5 @@ rio-cogeo
 folium
 branca
 mapclassify
+pygbif
+requests
