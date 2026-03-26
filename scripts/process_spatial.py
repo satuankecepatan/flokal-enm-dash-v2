@@ -6,8 +6,11 @@ import rasterio
 from rasterio.warp import calculate_default_transform, reproject, Resampling
 import matplotlib.pyplot as plt
 
-RAW_DATA_DIR = "../data_raw"
-WEB_DATA_DIR = "../docs/web_data"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(SCRIPT_DIR)
+
+RAW_DATA_DIR = os.path.join(BASE_DIR, "data_raw")
+WEB_DATA_DIR = os.path.join(BASE_DIR, "docs", "web_data")
 
 os.makedirs(WEB_DATA_DIR, exist_ok=True)
 os.makedirs(os.path.join(WEB_DATA_DIR, "suitability_maps"), exist_ok=True)

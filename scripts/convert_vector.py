@@ -1,8 +1,11 @@
 import os
 import geopandas as gpd
 
-RAW_SHP_DIR = "../data_raw/shapefiles"
-WEB_DATA_DIR = "../docs/web_data"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(SCRIPT_DIR)
+
+RAW_SHP_DIR = os.path.join(BASE_DIR, "data_raw", "shapefiles")
+WEB_DATA_DIR = os.path.join(BASE_DIR, "docs", "web_data")
 
 os.makedirs(WEB_DATA_DIR, exist_ok=True)
 

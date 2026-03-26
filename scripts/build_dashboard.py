@@ -4,8 +4,10 @@ import folium
 from folium import plugins
 import branca.colormap as cm
 
-WEB_DATA_DIR = "../docs/web_data"
-DOCS_DIR = "../docs"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(SCRIPT_DIR)
+WEB_DATA_DIR = os.path.join(BASE_DIR, "docs", "web_data")
+DOCS_DIR = os.path.join(BASE_DIR, "docs")
 
 os.makedirs(DOCS_DIR, exist_ok=True)
 
@@ -68,6 +70,9 @@ def build_map():
     for species in species_list:
         png_path = os.path.join(raster_dir, f"{species}_suitability.png")
         json_path = os.path.join(raster_dir, f"{species}_bounds.json")
+        
+        # Proper relative URL for the browser from docs/index.html
+        png_url = f"web_data/suitability_maps/{species}_suitability.png"
 
         if os.path.exists(png_path) and os.path.exists(json_path):
             with open(json_path, 'r') as f:
@@ -77,7 +82,7 @@ def build_map():
                 display_name = species.replace("_", " ").capitalize()
 
                 folium.raster_layers.ImageOverlay(
-                    image=png_path,
+                    image=png_url,
                     bounds=bounds,
                     opacity=0.8,
                     name=f"<i>{display_name}</i> Suitability",
@@ -103,7 +108,7 @@ def build_map():
     output_path = os.path.join(DOCS_DIR, "index.html")
     m.save(output_path)
 
-    print(f"\nSuccess! Your dashboard has been generated at: {output_path}.")
+    print(f"\nSuccess! Your dashboard has been generated at: {output_path}")
 
 if __name__ == "__main__":
     build_map()
