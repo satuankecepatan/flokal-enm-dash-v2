@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from pygbif import occurrences as occ
 
@@ -19,7 +20,10 @@ def download_kalimantan_bananas():
     )
 
     df_kalimantan = df[kalimantan_mask].dropna(subset=['species'])
-    output_path = "../data_raw/occurrence_records/musa_kalimantan_gbif.csv"
+    
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    output_path = os.path.join(script_dir, "..", "data_raw", "occurrence_records", "musa_kalimantan_gbif.csv")
+    
     df_kalimantan.to_csv(output_path, index=False)
 
     print(f"Downloaded: {len(df_kalimantan)} banana coordinates for Kalimantan.")
