@@ -41,7 +41,7 @@ def convert_shapefiles_to_geojson():
         file_size_kb = os.path.getsize(out_path) / 1024
         print(f"Saved: {geojson_name} ({file_size_kb:.2f} KB)")
 
-        print("\nAll vector conversions complete.")
+    print("\nAll vector conversions complete.")
 
 if __name__ == "__main__":
     convert_shapefiles_to_geojson()
